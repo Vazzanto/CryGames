@@ -6,7 +6,7 @@ public class StaminaRecoverItem : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if(other.TryGetComponent<StaminaSystem>(out StaminaSystem character))
+a        if(other.TryGetComponent<StaminaSystem>(out StaminaSystem character))
         {
             character.Recover(RecoverAmount);
             Destroy(gameObject);
