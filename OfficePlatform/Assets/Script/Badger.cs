@@ -6,9 +6,10 @@ public class Badger : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if(other.gameObject.tag == "Player")
+        if (other.gameObject.tag == "Player")
         {
-            door.OpenDoor();
+            var heldKeys = other.GetComponent<PlayerCollectedKeys>().GetHeldKeys(); 
+            door.OpenDoor(heldKeys);
         }
     }
 }

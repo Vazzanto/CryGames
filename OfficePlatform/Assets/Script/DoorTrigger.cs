@@ -1,9 +1,14 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class DoorTrigger : MonoBehaviour
 {
     private Animator animator;
     private bool isOpen;
+    [SerializeField]
+    public int RequiredKeyId = 0;
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -12,14 +17,17 @@ public class DoorTrigger : MonoBehaviour
     }
 
     // Update is called once per frame
-    public void OpenDoor()
+    public void OpenDoor(List<int> heldKeys)
     {
-        if (isOpen)
+        if (heldKeys.Contains(RequiredKeyId))
         {
-            return;
-        }
+            if (isOpen)
+            {
+                return;
+            }
 
-        isOpen = true;
-        animator.SetTrigger("BadgerActivated");
+            isOpen = true;
+            animator.SetTrigger("BadgerActivated");
+        }
     }
 }
