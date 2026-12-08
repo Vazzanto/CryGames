@@ -391,8 +391,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79179a7b1587627409046456851f8f8b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterMovement
+  Camera: {fileID: 1213843997}
   forzaSalto: 10
-  "velocit\xE0": 4
+  "velocit\xE0Mov": 4
 --- !u!23 &820708931
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -462,8 +463,7 @@ Transform:
   m_LocalPosition: {x: 1.21429, y: 2.06, z: 1.21429}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1213843997}
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &820708934
@@ -491,7 +491,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 80
   m_CollisionDetection: 0
 --- !u!65 &820708935
 BoxCollider:
@@ -526,6 +526,7 @@ GameObject:
   - component: {fileID: 1213843996}
   - component: {fileID: 1213843995}
   - component: {fileID: 1213843998}
+  - component: {fileID: 1213843999}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -601,11 +602,11 @@ Transform:
   m_GameObject: {fileID: 1213843994}
   serializedVersion: 2
   m_LocalRotation: {x: 0.15566824, y: -0, z: -0, w: 0.9878094}
-  m_LocalPosition: {x: 0.34570992, y: 2.3200002, z: -6.94429}
+  m_LocalPosition: {x: 1.56, y: 4.38, z: -5.73}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 820708933}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 17.911, y: 0, z: 0}
 --- !u!114 &1213843998
 MonoBehaviour:
@@ -651,6 +652,21 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &1213843999
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1213843994}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 559ada7db2651a344a4d567ce2b41263, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
+  target: {fileID: 820708933}
+  RotationSpeedO: 57
+  RotationSpeedV: 5
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -658,3 +674,4 @@ SceneRoots:
   - {fileID: 575970923}
   - {fileID: 474382276}
   - {fileID: 820708933}
+  - {fileID: 1213843997}
